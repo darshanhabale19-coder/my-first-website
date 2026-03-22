@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Dheya - Neral's Cozy Cafe Delight</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "☕";
+            font-size: 2.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .phone {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff6b6b" width="1200" height="600"/><text x="50%" y="50%" font-size="48" fill="white" text-anchor="middle" dy=".3em">Cafe Dheya</text></svg>') center/cover;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffd700;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff6b6b;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .info-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        /* Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card::before {
+            content: '⭐';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .reviewer {
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #ff6b6b;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 0 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Cafe Dheya</div>
+                <div class="contact-info">
+                    <a href="tel:08806349879" class="phone">📞 088063 49879</a>
+                    <span>🕒 Open till 10:45 PM</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="rating">
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+                4.7 (249 Reviews)
+            </div>
+            <h1>Neral's Cozy Cafe Delight</h1>
+            <p>₹200–400 per person | Dine-in • Takeaway • Delivery</p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Cafe Dheya</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Located near Chedoba Mandir in Neral, Cafe Dheya offers a healthy environment with tasty food and cozy ambiance. Perfect for dates, family meals, or casual hangouts with friends.</p>
+                    <p>Enjoy soft music, books to read, and special seating arrangements in our small but charming space. We're known for quality, hygiene, and never disappointing our regular customers!</p>
+                    <p><strong>Address:</strong> Shreenathji Apartment, Tepali, Neral, Maharashtra 410101</p>
+                </div>
+                <div class="info-card">
+                    <h3>🕒 Hours</h3>
+                    <p>Open Daily<br>Closes 10:45 PM</p>
+                    <h3>💰 Price</h3>
+                    <p>₹200–400/person</p>
+                    <h3>📍 Location</h3>
+                    <p>Near Chedoba Mandir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Menu Highlights</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div style="background: linear-gradient(45deg, #ff6b6b, #feca57); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">
+                        Chicken Strips
+                    </div>
+                    <h3>Chicken Strips</h3>
+                    <div class="price">₹250</div>
+                </div>
+                <div class="menu-item">
+                    <div style="background: linear-gradient(45deg, #4ecdc4, #44a08d); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">
+                        Mojito
+                    </div>
+                    <h3>Fresh Mojito</h3>
+                    <div class="price">₹150</div>
+                </div>
+                <div class="menu-item">
+                    <div style="background: linear-gradient(45deg, #ff9a9e, #fecfef); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">
+                        Momos
+                    </div>
+                    <h3>Fried Chicken Tikka Momos</h3>
+                    <div class="price">₹220</div>
+                </div>
+                <div class="menu-item">
+                    <div style="background: linear-gradient(45deg, #a8edea, #fed6e3); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">
+                        Pizza
+                    </div>
+                    <h3>Chicken Tandoori Pizza</h3>
+                    <div class="price">₹300</div>
+                </div>
+                <div class="menu-item">
+                    <div style="background: linear-gradient(45deg, #ffecd2, #fcb69f); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">
+                        Burger
+                    </div>
+                    <h3>Juicy Burger</h3>
+                    <div class="price">₹180</div>
+                </div>
+                <div class="menu-item">
+                    <div style="background: linear-gradient(45deg, #d299c2, #fef9d7); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">
+                        Fries
+                    </div>
+                    <h3>French Fries</h3>
+                    <div class="price">₹120</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+        <div class="container">
+            <h2 class="section-title">What Customers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="reviewer">Mayuri Hisalge ⭐⭐⭐⭐⭐</div>
+                    <p>"I am regular customer but they have not disappointed me till date... quality & quantity of the food with proper hygiene and cozy atmosphere!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer">Vishal Pawar ⭐⭐⭐⭐⭐</div>
+                    <p>"Small cafe with Limited Seating but Worth every Rupee. Special seating arrangements and books to read!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer">Sufi ⭐⭐⭐⭐⭐</div>
+                    <p>"Fried Chicken Tikka Momos and Chicken Tandoori Pizza were presentable, hot, and delicious!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer">Darshan Habale ⭐⭐⭐⭐⭐</div>
+                    <p>"Good food in Neral Town ❤️💖🔥 Service: 5, Atmosphere: 5"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready for a Tasty Experience?</h2>
+            <p>Visit us today or order for delivery!</p>
+            <div style="margin-top: 2rem;">
+                <a href="tel:08806349879" class="btn">📞 Call Now</a>
+                <a href="https://maps.google.com/?q=28F8+65+Neral" target="_blank" class="btn">🗺️ Directions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Cafe Dheya. All rights reserved. | Shreenathji Apartment, Neral, Maharashtra 410101</p>
+            <p>Designed with ❤️ for Cafe Dheya</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'linear-gradient(135deg, rgba(255,107,107,0.95), rgba(254,202,87,0.95))';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #ff6b6b, #feca57)';
+            }
+        });
+    </script>
+</body>
+</html>
